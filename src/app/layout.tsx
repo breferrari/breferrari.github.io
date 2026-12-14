@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Brenno Ferrari — Senior iOS Engineer | Berlin",
+  title: "Brenno Ferrari: Senior Software Engineer, Berlin",
   description:
-    "Brenno Ferrari is a Senior iOS Engineer at Trade Republic in Berlin. Over a decade building mobile software across fintech, cybersecurity, e-commerce, fitness, real estate, energy, and financial regulation. Creator of Obsidian Mind (obsidian-mind, 4 GitHub stars to over 1,300 in its first ten days) — persistent memory for Claude Code, Codex CLI, and Gemini CLI — vigia, a live diff monitor for the terminal pane beside your coding agent, and Weave (PackWeave), an MCP pack manager.",
+    "Brenno Ferrari is a senior software engineer in Berlin who builds open-source developer tools for agentic coding: Obsidian Mind, persistent memory for coding agents, plus vigia, xcrew and ShardMind. Currently Senior iOS Engineer at Trade Republic, with over a decade on Apple platforms.",
   authors: [{ name: "Brenno Ferrari", url: "https://brennoferrari.com" }],
   creator: "Brenno Ferrari",
   metadataBase: new URL("https://brennoferrari.com"),
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
     canonical: "https://brennoferrari.com",
   },
   openGraph: {
-    title: "Brenno Ferrari — Senior iOS Engineer",
+    title: "Brenno Ferrari: Senior Software Engineer",
     description:
-      "Senior iOS Engineer at Trade Republic. Creator of Obsidian Mind (obsidian-mind), vigia, ShardMind, and Weave (PackWeave). Over a decade building mobile software across fintech, cybersecurity, e-commerce, fitness, real estate, energy, and financial regulation.",
+      "Senior software engineer in Berlin. Open-source developer tools for agentic coding: Obsidian Mind, vigia, xcrew and ShardMind.",
     type: "website",
     locale: "en_US",
     url: "https://brennoferrari.com",
@@ -39,15 +39,15 @@ export const metadata: Metadata = {
         url: "https://brennoferrari.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Brenno Ferrari — Senior iOS Engineer at Trade Republic",
+        alt: "Brenno Ferrari: Senior Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brenno Ferrari — Senior iOS Engineer",
+    title: "Brenno Ferrari: Senior Software Engineer",
     description:
-      "Senior iOS Engineer at Trade Republic. Creator of Obsidian Mind (obsidian-mind), vigia, ShardMind, and Weave (PackWeave).",
+      "Senior software engineer in Berlin. Open-source developer tools for agentic coding: Obsidian Mind, vigia, xcrew and ShardMind.",
     creator: "@brennoferrari",
     images: ["https://brennoferrari.com/og-image.png"],
   },
@@ -55,6 +55,7 @@ export const metadata: Metadata = {
     "Brenno Ferrari",
     "brennoferrari",
     "breferrari",
+    "Senior Software Engineer",
     "Senior iOS Engineer",
     "Trade Republic",
     "NordVPN",
@@ -113,7 +114,7 @@ export default function RootLayout({
         url: "https://brennoferrari.com",
         image: "https://brennoferrari.com/og-image.png",
         description:
-          "Senior iOS Engineer at Trade Republic in Berlin. Over a decade building mobile software across fintech, cybersecurity, e-commerce, fitness, real estate, energy, and financial regulation. Creator of Obsidian Mind, vigia, ShardMind, and Weave.",
+          "Senior software engineer in Berlin who builds open-source developer tools for agentic coding. Currently Senior iOS Engineer at Trade Republic, with over a decade building mobile software on Apple platforms.",
         jobTitle: "Senior iOS Engineer",
         worksFor: {
           "@type": "Organization",
@@ -145,7 +146,9 @@ export default function RootLayout({
           "obsidian-mind",
           "ObsidianMind",
           "vigia",
-    "ShardMind",
+          "xcrew",
+          "mindframe",
+          "ShardMind",
           "Weave",
           "PackWeave",
           "Model Context Protocol",
@@ -186,14 +189,14 @@ export default function RootLayout({
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Cross-platform",
         programmingLanguage: "TypeScript",
-        softwareVersion: "0.1.0-pre",
+        
         author: { "@id": personId },
         creator: { "@id": personId },
         offers: {
           "@type": "Offer",
           price: "0",
           priceCurrency: "USD",
-          availability: "https://schema.org/PreOrder",
+          availability: "https://schema.org/InStock",
         },
         description:
           "A package manager for Obsidian vault templates. Solves the upgrade problem that scaffolding tools (Cookiecutter, Yeoman, Backstage) gave up on, using a three-state model adapted from Terraform and chezmoi: hash-based drift detection, cached templates for three-way merge, and ownership-aware file handling. Built in TypeScript on Pastel and Ink.",
