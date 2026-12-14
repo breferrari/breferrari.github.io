@@ -9,7 +9,11 @@ export function Hero() {
           Brenno Ferrari
         </h1>
         <p className="mt-3 text-base text-muted-foreground sm:text-lg">
-          Senior iOS Engineer at Trade Republic
+          Senior Software Engineer
+        </p>
+        <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground/85 sm:text-base">
+          I build developer tools for agentic coding. Over a decade shipping
+          on Apple platforms.
         </p>
         <p className="mt-1.5 flex items-center justify-center gap-1.5 text-xs text-muted-foreground/70">
           <MapPin className="h-3 w-3" />

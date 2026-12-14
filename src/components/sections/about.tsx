@@ -16,14 +16,8 @@ export function About() {
 
         <div className="group space-y-3 text-sm text-muted-foreground leading-relaxed transition-colors duration-300 hover:text-foreground/90">
           <p>
-            Senior iOS Engineer at Trade Republic in Berlin. Over a decade
-            building mobile software across fintech, cybersecurity,
-            e-commerce, fitness, real estate, energy, and financial
-            regulation — shipping production code on every Apple platform,
-            and a few non-Apple ones along the way.
-          </p>
-          <p>
-            Outside of the day job, builds open-source developer tools.{" "}
+            I&apos;m a senior software engineer in Berlin, and I build
+            open-source developer tools for agentic coding.{" "}
             <a
               href="https://github.com/breferrari/obsidian-mind"
               target="_blank"
@@ -32,10 +26,25 @@ export function About() {
             >
               Obsidian Mind
             </a>
-            , a persistent memory system for AI coding assistants, went viral
-            in its first week — 1,200+ GitHub stars, adopted by engineers
-            across five languages, and independently reshaped for domains
-            beyond software engineering.
+            , a persistent memory system for coding agents, is the most
+            adopted: documented in four languages and independently reshaped
+            for domains beyond software engineering. The work since covers
+            the rest of the loop: a live monitor for what an agent changes,
+            Xcode tooling for agents on Apple platforms, and a package
+            manager that can upgrade what it installed.
+          </p>
+          <p>
+            I build these with coding agents too, under a method that keeps
+            generated code honest: a written spec first, adversarial cases
+            before the code, and correctness and performance promises
+            enforced in CI.
+          </p>
+          <p>
+            I&apos;ve spent over a decade building mobile software across
+            fintech, cybersecurity, e-commerce, fitness, real estate, energy,
+            and financial regulation, shipping production code on every Apple
+            platform and a few non-Apple ones along the way. Currently Senior
+            iOS Engineer at Trade Republic.
           </p>
         </div>
 

@@ -14,12 +14,17 @@ import { Reveal } from "@/components/reveal";
 import { ExternalLink, Star } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 
-type ProjectStatus = "pre-release" | "experimental";
+type ProjectStatus = "pre-release" | "experimental" | "in-progress";
+
+// "agents" is the main list. "frame" is the smaller second group, the tools
+// for the Steam Frame.
+type ProjectGroup = "agents" | "frame";
 
 interface Project {
   repo: string;
   name: string;
   description: string;
+  group: ProjectGroup;
   featured?: boolean;
   status?: ProjectStatus;
   tags: string[];
@@ -40,44 +45,79 @@ const projects: Project[] = [
   {
     repo: "breferrari/obsidian-mind",
     name: "Obsidian Mind",
+    group: "agents",
     description:
-      "An Obsidian vault that gives AI coding agents persistent memory across Claude Code, Codex CLI, and Gemini CLI. Coding agents lose all context between sessions — Obsidian Mind fixes this by turning a vault into a structured, version-controlled external brain that persists across conversations. Lifecycle hooks, a data-driven message classifier with CJK-aware regex, isolated subagents for heavy operations, QMD semantic search, self-healing graph rules, and migration tooling. Went viral in its first week and continued growing — adopted across five languages and independently reshaped for domains beyond its original scope. Architecture later converged with Karpathy's LLM Wiki patterns.",
+      "An Obsidian vault that gives AI coding agents memory that persists between sessions, so each conversation starts with the goals, decisions and context of the last. Deterministic hooks own the environment and the agent owns the content, and the vault doubles as an MCP server that any other repository can search and write back to. The most adopted project here: documented in four languages, with issues and pull requests from engineers outside the project.",
     featured: true,
-    tags: ["TypeScript", "Obsidian", "Claude Code", "Codex CLI", "Gemini CLI", "AI"],
+    tags: ["TypeScript", "Obsidian", "Claude Code", "Codex CLI", "Gemini CLI", "MCP", "AI"],
   },
   {
     repo: "breferrari/vigia",
     name: "vigia",
+    group: "agents",
     description:
-      "A live diff monitor for the terminal pane beside a coding agent. Not a review tool you open per changeset: it is already open, follows the newest change with no input, and is cheap enough to leave running for a week. Its performance promises are budgets with tests behind them, gated in CI on macOS, Linux, and Windows so a regression past any of them fails the build — zero wakeups while idle, first paint under 50ms, frame time under 16ms at p99 while files are being written, and under 5% memory drift across 24 hours measured over a full day rather than estimated. Notes pin to a line of the diff and reach the agent over a stdio MCP server, so a comment goes back anchored to the file and the line it belongs to. Pure Rust with ratatui, gix, and syntect, and no C toolchain on any shipped target.",
+      "A live diff monitor for the terminal pane beside a coding agent. It shows what the agent is changing as it writes, with no input, and sends a note on any line back to the agent that wrote it. Built to stay open for a week: zero wakeups while idle and first paint under 50 ms. Every performance promise is a test that fails the build on macOS, Linux and Windows, backed by mutation testing and attested releases.",
     featured: true,
     tags: ["Rust", "TUI", "MCP", "Git", "Diff Engine", "AI"],
   },
   {
     repo: "breferrari/xcrew",
     name: "xcrew",
+    group: "agents",
     description:
-      "Xcode's three MCP servers, Apple's Xcode MCP, MobileBuildMCP and Sosumi for the documentation, working as one crew inside Claude Code. The servers build and test; xcrew handles everything around a result. A failed run reaches the agent as its failures, where each one is, and the next step, read from the result bundle instead of the raw build output. A ledger follows which tests went red and back to green on the branch, `affected` names the tests a change can break, and `look` shows a failed UI test's last steps and its screen. A Swift CLI plus a Claude Code mod, tested against a public test bed of captured Xcode results.",
+      "Makes the three MCP servers for Apple development (Apple's Xcode MCP, MobileBuildMCP and Sosumi) work as one setup inside Claude Code. A failing run of 961 tests reaches the agent as about 1,000 characters, each failure with its file and line, where the raw result was about 80,000. This is where a decade of iOS work meets the agent tools: a dependency-free Swift package plus a Claude Code plugin, tested against a public test bed of Xcode project fixtures.",
     tags: ["Swift", "Xcode", "MCP", "Claude Code", "iOS", "AI"],
   },
   {
     repo: "breferrari/shardmind",
     name: "ShardMind",
+    group: "agents",
     description:
-      "A package manager for Obsidian vault templates, distilled from the patterns that emerged after Obsidian Mind went viral. Solves the upgrade problem scaffolding tools (Cookiecutter, Yeoman, even Backstage at 30k+ stars) gave up on: a three-state model adapted from Terraform and chezmoi tracks which files the user has edited, so templates upgrade cleanly without overwriting hand-edits. Engine is agent-agnostic — shards ship for Claude Code, Codex CLI, or Gemini CLI. 1.0 shipped in October 2026.",
+      "A package manager for Obsidian vault templates that solves the part scaffolding tools leave open: upgrading a template after the user has edited it. A three-state model adapted from Terraform and chezmoi tracks which files were touched, so untouched files upgrade silently and edited ones get a three-way merge. 1.0 shipped in October 2026 with two shards on the same engine, and its installation invariants are enforced in CI.",
     tags: ["TypeScript", "Obsidian", "CLI", "TUI", "Package Manager", "Template Engine", "Diff Engine"],
+  },
+  {
+    repo: "breferrari/mindframe",
+    name: "mindframe",
+    group: "agents",
+    status: "in-progress",
+    description:
+      "The agent layer from Obsidian Mind (hook scripts, a Claude Code mod and an MCP server) extracted into a small core that any vault extends without editing it. The core owns what an extension must not get wrong: ordering, the session-start byte budget and failure isolation. The extension API is being proven in a second vault first.",
+    tags: ["TypeScript", "Claude Code", "MCP", "Obsidian", "AI"],
   },
   {
     repo: "breferrari/weave",
     name: "Weave",
-    description: "A Model Context Protocol pack manager for AI coding assistants. Install, update, and share MCP server configurations across Claude Code, Codex, and Gemini CLI with a single command. Built in Rust for performance and portability.",
+    group: "agents",
+    description:
+      "A pack manager for AI coding CLIs: one command installs MCP servers, slash commands and prompts across Claude Code, Codex CLI and Gemini CLI, and removes them without touching manual edits. Built in Rust and published on crates.io and Homebrew. The first of the package-manager projects, and the groundwork for ShardMind's design.",
     tags: ["Rust", "MCP", "CLI", "AI"],
   },
+  {
+    repo: "breferrari/frame-webapps",
+    name: "frame-webapps",
+    group: "frame",
+    description:
+      "Turns any website into an app in the Steam Frame's library, with full controller support. Steam's controller input never reaches a Flatpak browser window, so the tool reads the controller inside the page through a small extension, and streaming video with DRM plays. Launched on Reddit, featured by two YouTube channels, and listed in awesome-steam-frame.",
+    tags: ["Python", "SteamOS", "VR", "Chromium", "Gamepad API"],
+  },
+  {
+    repo: "breferrari/vr-pixel-refresher",
+    name: "vr-pixel-refresher",
+    group: "frame",
+    description:
+      "A pixel refresher and image-retention test for VR headsets that fills both eyes edge to edge, which a flat video inside a headset cannot do. OpenXR with Vulkan and no window: one full-screen triangle per eye, head-locked so the compositor has nothing to reproject. Written in an afternoon to fix a real retention problem, and released the same day.",
+    tags: ["C++", "Vulkan", "OpenXR", "VR"],
+  },
 ];
+
+const frameIntro =
+  "Tools for the Steam Frame, built for personal use and released because other owners had the same problems.";
 
 const statusLabel: Record<ProjectStatus, string> = {
   "pre-release": "Pre-release",
   experimental: "Experimental",
+  "in-progress": "In progress",
 };
 
 function formatStars(count: number): string {
@@ -148,15 +188,7 @@ export function Projects() {
     });
   }, []);
 
-  return (
-    <section id="projects" className="scroll-mt-20 px-6 py-10">
-      <Reveal>
-      <div className="mx-auto max-w-4xl">
-        <h2 className="text-2xl font-bold tracking-tight">Projects</h2>
-        <Separator className="my-4" />
-
-        <div className="flex flex-col gap-3">
-          {projects.map((project) => {
+  const renderCard = (project: Project) => {
             const name = project.name;
             const count = stars[project.repo];
             const tier = count != null ? starTier(count) : null;
@@ -209,7 +241,23 @@ export function Projects() {
               </Card>
               </a>
             );
-          })}
+  };
+
+  return (
+    <section id="projects" className="scroll-mt-20 px-6 py-10">
+      <Reveal>
+      <div className="mx-auto max-w-4xl">
+        <h2 className="text-2xl font-bold tracking-tight">Projects</h2>
+        <Separator className="my-4" />
+
+        <div className="flex flex-col gap-3">
+          {projects.filter((p) => p.group === "agents").map(renderCard)}
+        </div>
+
+        <h3 className="mt-8 text-lg font-semibold tracking-tight">Steam Frame</h3>
+        <p className="mt-1 text-sm text-muted-foreground">{frameIntro}</p>
+        <div className="mt-3 flex flex-col gap-3">
+          {projects.filter((p) => p.group === "frame").map(renderCard)}
         </div>
       </div>
       </Reveal>

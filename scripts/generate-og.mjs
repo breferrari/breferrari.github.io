@@ -56,7 +56,7 @@ const element = h("div", {
         fontWeight: 400,
         marginTop: "12px",
       },
-    }, "Senior iOS Engineer at Trade Republic"),
+    }, "Senior Software Engineer"),
     h("div", {
       style: {
         fontSize: "22px",
