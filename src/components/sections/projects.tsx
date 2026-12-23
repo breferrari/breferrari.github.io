@@ -61,6 +61,15 @@ const projects: Project[] = [
     tags: ["Rust", "TUI", "MCP", "Git", "Diff Engine", "AI"],
   },
   {
+    repo: "breferrari/lens",
+    name: "Lens",
+    group: "agents",
+    status: "experimental",
+    description:
+      "Shows what several coding agents need and lets a person answer with a tap, from the desk or a phone. A pane for the Rex terminal that puts every waiting question and permission prompt at the top and types the answer into the right session, after checking that the same question is still open. No model involved, so watching costs no tokens. A prototype in one JavaScript file with no dependencies.",
+    tags: ["JavaScript", "TUI", "Claude Code", "Rex", "AI"],
+  },
+  {
     repo: "breferrari/xcrew",
     name: "xcrew",
     group: "agents",
@@ -75,15 +84,6 @@ const projects: Project[] = [
     description:
       "A package manager for Obsidian vault templates that solves the part scaffolding tools leave open: upgrading a template after the user has edited it. A three-state model adapted from Terraform and chezmoi tracks which files were touched, so untouched files upgrade silently and edited ones get a three-way merge. 1.0 shipped in October 2026 with two shards on the same engine, and its installation invariants are enforced in CI.",
     tags: ["TypeScript", "Obsidian", "CLI", "TUI", "Package Manager", "Template Engine", "Diff Engine"],
-  },
-  {
-    repo: "breferrari/lens",
-    name: "Lens",
-    group: "agents",
-    status: "experimental",
-    description:
-      "Shows what several coding agents need and lets a person answer with a tap, from the desk or a phone. A pane for the Rex terminal that puts every waiting question and permission prompt at the top and types the answer into the right session, after checking that the same question is still open. No model involved, so watching costs no tokens. A prototype in one JavaScript file with no dependencies.",
-    tags: ["JavaScript", "TUI", "Claude Code", "Rex", "AI"],
   },
   {
     repo: "breferrari/mindframe",
