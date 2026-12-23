@@ -77,6 +77,15 @@ const projects: Project[] = [
     tags: ["TypeScript", "Obsidian", "CLI", "TUI", "Package Manager", "Template Engine", "Diff Engine"],
   },
   {
+    repo: "breferrari/lens",
+    name: "Lens",
+    group: "agents",
+    status: "experimental",
+    description:
+      "Shows what several coding agents need and lets a person answer with a tap, from the desk or a phone. A pane for the Rex terminal that puts every waiting question and permission prompt at the top and types the answer into the right session, after checking that the same question is still open. No model involved, so watching costs no tokens. A prototype in one JavaScript file with no dependencies.",
+    tags: ["JavaScript", "TUI", "Claude Code", "Rex", "AI"],
+  },
+  {
     repo: "breferrari/mindframe",
     name: "mindframe",
     group: "agents",
