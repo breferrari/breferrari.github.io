@@ -112,6 +112,15 @@ const projects: Project[] = [
     tags: ["C", "Rust", "ESP32", "E-ink", "CLI"],
   },
   {
+    repo: "breferrari/inkslate",
+    name: "inkslate",
+    group: "eink",
+    status: "experimental",
+    description:
+      "An e-ink reader on the desk that coding agents can draw on. A reader running CrossPoint becomes a glanceable dock for widgets, generative art and a feed of what the agents are doing. The reader stays a thin client: a Rust host renders and dithers each frame for that exact panel, and a CLI and an MCP server drive it over Tailscale. Sleep frames work on the stock firmware, and what turns up along the way goes back upstream to CrossPoint.",
+    tags: ["Rust", "MCP", "CLI", "E-ink", "AI"],
+  },
+  {
     repo: "breferrari/frame-webapps",
     name: "frame-webapps",
     group: "frame",
