@@ -16,9 +16,9 @@ import { sendGAEvent } from "@next/third-parties/google";
 
 type ProjectStatus = "pre-release" | "experimental" | "in-progress";
 
-// "agents" is the main list. "frame" is the smaller second group, the tools
-// for the Steam Frame.
-type ProjectGroup = "agents" | "frame";
+// "agents" is the main list. The others are smaller groups below it, each with
+// a heading and one line of its own: see `smallerGroups`.
+type ProjectGroup = "agents" | "eink" | "frame";
 
 interface Project {
   repo: string;
@@ -103,6 +103,15 @@ const projects: Project[] = [
     tags: ["Rust", "MCP", "CLI", "AI"],
   },
   {
+    repo: "breferrari/inkswitch",
+    name: "inkswitch",
+    group: "eink",
+    status: "pre-release",
+    description:
+      "Dual boot for e-ink readers: two firmwares stay on one reader, and a boot menu on the device picks one. Firmwares run exactly as their projects release them, and sleep and wake go straight back to the book without passing the menu. The loader is under 32 KB of C, and a Rust installer makes and checks a full backup before any write. Every command that writes is tested against power cuts on an emulated reader, and it runs on an Xteink X4 Pro.",
+    tags: ["C", "Rust", "ESP32", "E-ink", "CLI"],
+  },
+  {
     repo: "breferrari/frame-webapps",
     name: "frame-webapps",
     group: "frame",
@@ -120,8 +129,20 @@ const projects: Project[] = [
   },
 ];
 
-const frameIntro =
-  "Tools for the Steam Frame, built for personal use and released because other owners had the same problems.";
+// The groups below the main list, in the order they are shown.
+const smallerGroups: { group: ProjectGroup; title: string; intro: string }[] = [
+  {
+    group: "eink",
+    title: "E-ink readers",
+    intro: "For e-ink readers such as the Xteink X4 Pro, built for my own reader.",
+  },
+  {
+    group: "frame",
+    title: "Steam Frame",
+    intro:
+      "Tools for the Steam Frame, built for personal use and released because other owners had the same problems.",
+  },
+];
 
 const statusLabel: Record<ProjectStatus, string> = {
   "pre-release": "Pre-release",
@@ -263,11 +284,15 @@ export function Projects() {
           {projects.filter((p) => p.group === "agents").map(renderCard)}
         </div>
 
-        <h3 className="mt-8 text-lg font-semibold tracking-tight">Steam Frame</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{frameIntro}</p>
-        <div className="mt-3 flex flex-col gap-3">
-          {projects.filter((p) => p.group === "frame").map(renderCard)}
-        </div>
+        {smallerGroups.map(({ group, title, intro }) => (
+          <div key={group}>
+            <h3 className="mt-8 text-lg font-semibold tracking-tight">{title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{intro}</p>
+            <div className="mt-3 flex flex-col gap-3">
+              {projects.filter((p) => p.group === group).map(renderCard)}
+            </div>
+          </div>
+        ))}
       </div>
       </Reveal>
     </section>
