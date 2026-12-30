@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Reveal } from "@/components/reveal";
-import { ExternalLink, Star } from "lucide-react";
+import { ExternalLink, Globe, Star } from "lucide-react";
 import { sendGAEvent } from "@next/third-parties/google";
 
 type ProjectStatus = "pre-release" | "experimental" | "in-progress";
@@ -28,6 +28,8 @@ interface Project {
   featured?: boolean;
   status?: ProjectStatus;
   tags: string[];
+  // A page of the project's own, shown as a link on its card. The card itself opens the repository.
+  page?: { label: string; title: string; url: string };
 }
 
 // Order here is EDITORIAL and deliberate. Do not sort by stars.
@@ -110,6 +112,11 @@ const projects: Project[] = [
     description:
       "Dual boot for e-ink readers: two firmwares stay on one reader, and a boot menu on the device picks one. Firmwares run exactly as their projects release them, and sleep and wake go straight back to the book without passing the menu. The loader is under 32 KB of C, and a Rust installer makes and checks a full backup before any write. Every command that writes is tested against power cuts on an emulated reader, and it runs on an Xteink X4 Pro.",
     tags: ["C", "Rust", "ESP32", "E-ink", "CLI"],
+    page: {
+      label: "inkswitch.brennoferrari.com",
+      title: "Two firmwares on one reader",
+      url: "https://inkswitch.brennoferrari.com/",
+    },
   },
   {
     repo: "breferrari/inkslate",
@@ -232,8 +239,8 @@ export function Projects() {
             const count = stars[project.repo];
             const tier = count != null ? starTier(count) : null;
             return (
+              <div key={name} className="relative">
               <a
-                key={name}
                 href={`https://github.com/${project.repo}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -270,7 +277,7 @@ export function Projects() {
                   </div>
                   <CardDescription className="text-sm leading-7 transition-colors duration-300 group-hover:text-foreground/90">{project.description}</CardDescription>
                 </CardHeader>
-                <CardContent>
+                <CardContent className={project.page ? "pb-7" : undefined}>
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <TechBadge key={tag} name={tag} />
@@ -279,6 +286,24 @@ export function Projects() {
                 </CardContent>
               </Card>
               </a>
+              {/* Beside the card's link and not inside it, because a link cannot hold another. */}
+              {project.page && (
+                <a
+                  href={project.page.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => sendGAEvent("event", "project_page_click", { project: name })}
+                  className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 text-xs text-warm transition-all duration-300 hover:brightness-150 hover:translate-x-1 hover:drop-shadow-[0_0_6px_var(--warm)]"
+                >
+                  <Globe className="h-3 w-3 shrink-0" />
+                  <span>
+                    <span>{project.page.label}</span>
+                    <span className="ml-1 hidden text-muted-foreground sm:inline">— {project.page.title}</span>
+                  </span>
+                  <ExternalLink className="h-2.5 w-2.5 shrink-0" />
+                </a>
+              )}
+              </div>
             );
   };
 
